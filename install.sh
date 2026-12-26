@@ -2,7 +2,10 @@
 # Instala la extensión en el perfil de Inkscape del usuario.
 set -euo pipefail
 
-src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# the extension lives in the sibling repository src_InkscapeTypographyPlugin (override with INK_SRC_DIR)
+src="${INK_SRC_DIR:-$here/../src_InkscapeTypographyPlugin}"
+src="$(cd "$src" && pwd)"
 
 if [[ -n "${INKSCAPE_PROFILE_DIR:-}" ]]; then
   profile="$INKSCAPE_PROFILE_DIR"

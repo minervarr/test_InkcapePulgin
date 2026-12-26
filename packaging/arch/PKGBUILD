@@ -1,5 +1,5 @@
 # Maintainer: minervarr
-# Builds from the local source tree (two folders above this file).
+# Builds from the sibling source repository (../../../src_InkscapeTypographyPlugin).
 pkgname=inkscape-typography-styles
 pkgver=0.1.0
 pkgrel=1
@@ -9,7 +9,7 @@ license=('GPL-3.0-or-later')
 depends=('inkscape' 'gtk3' 'python-gobject' 'fontconfig')
 
 package() {
-  local root="$startdir/../.."
+  local root="${INK_SRC_DIR:-$startdir/../../../src_InkscapeTypographyPlugin}"
   local dest="$pkgdir/usr/share/inkscape/extensions/presentaciones-tipografia"
   install -d "$dest/presentacion" "$dest/data"
   install -m644 "$root/tipografia.inx" "$root/tipografia.py" "$dest/"
